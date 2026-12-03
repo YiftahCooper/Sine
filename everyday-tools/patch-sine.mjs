@@ -8,7 +8,7 @@
 //      the loader's own name, so Sine never saw them as loaded and imported them again.
 //   2. On a slow start (e.g. after a hard power-off), Sine's startup rebuild and its
 //      new-window listener both loaded mods into the first window.
-// The patch also gives each mod its own temporary folder during updates (Sine issue #789).
+// The patch also gives each mod its own temporary folder during updates (part of Sine issue #790; the earlier report #789 was closed in its favour).
 //
 // Usage (Windows; Zen must be fully closed):
 //   node patch-sine.mjs --profile "<profile folder>"   patches that Zen profile, e.g. the

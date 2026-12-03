@@ -1,4 +1,4 @@
-// Update the collection's own Sine mods one at a time, using Sine's own update code.
+// Update the owner's own Sine mods (Zen-Mods collection and forks) one at a time, using Sine's own update code.
 //
 // Why: Sine's "Check for updates" updates every mod at the same time. Mods that
 // come from the Zen-Mods repository all pass through one shared
@@ -31,6 +31,7 @@
   }
   for (const [id, keep] of Object.entries(KEEP)) {
     const folder = PathUtils.join(modsDir, id);
+    if (!(await IOUtils.exists(folder))) continue;
     for (const child of await IOUtils.getChildren(folder)) {
       if (!keep.includes(PathUtils.filename(child))) {
         const target = PathUtils.join(parking, id);
